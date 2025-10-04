@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>𝘾𝙡𝙞𝙘𝙠 𝘽𝙤𝙩 𝙫13</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #050505;
+      --btn1: #ff6b5f;
+      --btn2: #83e065;
+      --btn3: #18c2b6;
+      --containerWidth: 95%;
+      --gapButtons: 16px;
+      --borderRadiusButton: 20px;
+      --buttonWidth: 32%;
+      --buttonHeight: 48px;
+      --iconDiameter: 180px;
+      --paddingIcon: 28px;
+      --night-bg: #181a20;
+      --night-btn1: #f97c7c;
+      --night-btn2: #7ee081;
+      --night-btn3: #34dad1;
+      --night-text: #f2f2f2;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      font-family: 'Inter', Arial, sans-serif;
+      color: #fff;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.4s, color 0.4s;
+    }
+    #lang-toggle { position: fixed; top: 18px; left: 18px; z-index: 10020; background: linear-gradient(90deg, #ffd700, #18c2b6); color: #222; border-radius: 13px; padding: 8px 18px; border: none; font-weight: bold; cursor: pointer; font-size: 16px; box-shadow: 0 2px 8px #0002; transition: background 0.2s, color 0.2s;}
+    #lang-toggle:hover { background: linear-gradient(90deg, #18c2b6, #ffd700); color: #fff;}
+    @media(max-width: 600px){ #lang-toggle { top: 6px; left: 6px; font-size: 13px; padding:5px 10px;}}
+
+    #night-toggle { position: fixed; top: 18px; right: 18px; z-index: 10020; background: linear-gradient(90deg, #232526, #505356); color: #ffd700; border-radius: 13px; padding: 8px 18px; border: none; font-weight: bold; cursor: pointer; font-size: 16px; box-shadow: 0 2px 8px #0002; transition: background 0.2s, color 0.2s;}
+    #night-toggle:hover { background: linear-gradient(90deg, #505356, #232526); color: #fff;}
+    @media(max-width: 600px){ #night-toggle { top: 6px; right: 6px; font-size: 13px; padding:5px 10px;}}
+
+    /* Global back button (small, clear, under night-toggle with ~5mm gap) */
+    #globalBackBtn {
+      position: fixed;
+      /* place it under the night-toggle with extra space (~5mm ≈ 19px) */
+      top: 86px;
+      right: 18px;
+      z-index: 10022;
+      background: #ffd700;
+      color: #222;
+      border-radius: 50%;
+      padding: 8px 14px;
+      border: none;
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+      display: none;
+      touch-action: manipulation;
+    }
+    #globalBackBtn:active { transform: translateY(1px) scale(.99); }
+    #globalBackBtn:hover { opacity: 0.95; }
+
+    @media (max-width: 600px) {
+      /* move a bit up on small screens so it doesn't get off-screen */
+      #globalBackBtn { top: 72px; right: 10px; font-size: 20px; padding: 7px 12px; }
+    }
+
+    body.night {
+      background: var(--night-bg);
+      color: var(--night-text);
+    }
+    body.night .withdraw { background: var(--night-btn1);}
+    body.night .auto { background: var(--night-btn2);}
+    body.night .balance { background: var(--night-btn3);}
+    body.night .ad-packages-content { background: #232526;}
+    body.night .ad-packages-content h3 { color: #ffd700;}
+    body.night .btn.mystery, body.night .btn.task { color: #181a20;}
+    body.night .btn { color: #fff;}
+    body.night #splash { background: linear-gradient(135deg, #232526 70%, #ffb347 100%);}
+    body.night #progress-container { background: #333c;}
+    body.night #slot-modal .modal-content { background: #252932; color: #ffd700;}
+    body.night .slot-reel { background: #232526; border: 2px solid #505356;}
+    body.night .slot-balance, body.night .slot-spins { background: #232526;}
+    body.night #slot-fab { background: linear-gradient(90deg, #505356, #ffd700);}
+    body.night #slot-fab:hover { background: linear-gradient(90deg, #ffd700, #505356);}
+    body.night #slot-ad-btn { background: linear-gradient(90deg, #ffd700, #34dad1); color: #232526;}
+    body.night .slot-btn { background: linear-gradient(90deg, #505356, #ffd700);}
+    body.night .slot-btn:active { background: #30353c;}
+    body.night .slot-btn:disabled { background: #888;}
+    body.night #copy-ref-btn { background: #30353c; color: #ffd700;}
+    body.night #copy-ref-btn:hover { background: #ffd700; color: #232526;}
+    body.night .btn:disabled, body.night .btn.disabled { background: #505356 !important; color: #ccc !important;}
+    body.night .ad-packages-modal { background: #232526cc;}
+    body.night #slot-modal { background: #232526cc;}
+
+    #splash { position: fixed; inset: 0; width: 100vw; height: 100vh; background: linear-gradient(135deg, #181818 70%, #ffb347 100%); box-shadow: 0 0 80px #181818cc inset; z-index: 5000 !important; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.4s; overflow: hidden;}
+    #splash.fade-out { opacity: 0; pointer-events: none;}
+    #splash img { width: 160px; height: 160px; box-shadow: 0 0 80px 30px #ff6b5f77, 0 0 60px 10px #ffd70099; background: #fff4; margin-bottom: 28px;}
+    #progress-container {background: #222c; border-radius: 18px; height: 40px; width: 85%; box-shadow: 0 0 20px #ffb34755 inset; position: relative; margin: 0 auto; display: flex; align-items: center; justify-content: center; overflow: hidden; z-index: 2;}
+    #progress-bar {height: 14px; border-radius: 8px; background: linear-gradient(90deg, #83e065, #ff6b5f, #ffd700); box-shadow: 0 0 12px #ffb347cc; width: 0%; transition: width 0.4s; position: absolute; left: 0; top: 13px;}
+    #progress-text {font-size: 18px; font-weight: bold; left: 50%; transform: translateX(-50%); position: absolute; color: #ffd700; z-index: 2;}
+    .fire { opacity: 0.4; filter: blur(4px) brightness(1.2); animation-duration: 2.2s;}
+    .container { width: var(--containerWidth); text-align: center; display: none;}
+    .buttons { display: flex; justify-content: space-between; gap: var(--gapButtons); margin-top: 40px; flex-wrap: wrap; align-items: center;}
+    .btn { width: var(--buttonWidth); height: var(--buttonHeight); border-radius: var(--borderRadiusButton); font-size: 16px; font-weight: 600; border: none; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; color: #fff; outline: none; position: relative; display: inline-flex; align-items: center; justify-content: center; opacity: 1;}
+    .btn:focus-visible { outline: 2px solid #fff;}
+    .btn:hover { transform: translateY(-4px); box-shadow: 0 8px 16px rgba(0,0,0,0.35);}
+    .btn:disabled, .btn.disabled { background: #555 !important; cursor: not-allowed; opacity: .7; color: #ccc !important;}
+    .withdraw { background: var(--btn1);}
+    .auto { background: var(--btn2);}
+    .balance { background: var(--btn3);}
+    .mystery { background: linear-gradient(90deg,#ffb347,#18c2b6); color:#222;}
+    .task { background: linear-gradient(90deg,#6c63ff,#ffd700); color:#222;}
+    #copy-ref-btn { width: 38px; height: 38px; border-radius: 50%; margin-right: 4px; background: #eee; color: #333; font-size: 18px; border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: background 0.2s;}
+    #copy-ref-btn:hover { background: #dbeafe; color: #18c2b6;}
+    .icon-wrapper { margin-top: 50px; width: var(--iconDiameter); height: var(--iconDiameter); border-radius: 50%; position: relative; display: flex; justify-content: center; align-items: center; margin-left: auto; margin-right: auto;}
+    .icon-wrapper img { width: calc(var(--iconDiameter) - var(--paddingIcon)); height: calc(var(--iconDiameter) - var(--paddingIcon)); border-radius: 50%; z-index: 2; animation: moveUpDown 2s infinite alternate, colorfulGlow 2.5s infinite linear; box-shadow: 0 0 40px 10px #ff6b5f;}
+    @keyframes moveUpDown { 0%   { transform: translateY(0); } 50%  { transform: translateY(24px); } 100% { transform: translateY(0); }}
+    @keyframes colorfulGlow {0% { box-shadow: 0 0 40px 10px #ff6b5f, 0 0 80px 10px #18c2b6; filter: brightness(1.2) drop-shadow(0 0 10px #ff6b5f);} 25%{ box-shadow: 0 0 45px 10px #83e065, 0 0 90px 10px #ffb347; filter: brightness(1.4) drop-shadow(0 0 10px #83e065);} 50%{ box-shadow: 0 0 50px 16px #18c2b6, 0 0 100px 10px #ff6b5f; filter: brightness(1.7) drop-shadow(0 0 10px #18c2b6);} 75%{ box-shadow: 0 0 50px 16px #ffb347, 0 0 110px 12px #83e065; filter: brightness(1.4) drop-shadow(0 0 10px #ffb347);} 100%{ box-shadow: 0 0 40px 10px #ff6b5f, 0 0 80px 10px #18c2b6; filter: brightness(1.2) drop-shadow(0 0 10px #ff6b5f);}}
+    .ad-packages-modal { position: fixed; inset: 0; width: 100vw; height: 100vh; background: #111c; backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 1000; flex-direction: column;}
+    .ad-packages-content { background: #050505; border-radius: 18px; box-shadow: 0 8px 40px #000b; padding: 40px 24px 32px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; position: relative; min-width: 320px;}
+    .ad-packages-content h3 { color: #ffd700; margin-bottom: 16px; font-weight: bold;}
+    .adtask-btn { margin: 6px 0; font-size: 17px;}
+    .adtask-timer { font-size: 14px; color: #fff; margin-top: 2px;}
+    .adtask-progress { font-size: 14px; color: #ffd700; margin-top: 2px;}
+    .adtask-reward { font-size: 14px; color: #83e065; margin-top: 2px;}
+    .daily { background: linear-gradient(90deg, #18c2b6, #ffd700); color:#222;}
+    .weekly { background: linear-gradient(90deg, #ffb347, #6c63ff); color:#222;}
+    .monthly { background: linear-gradient(90deg, #ff6b5f, #83e065); color:#222;}
+    .close-ad-packages { position:absolute;top:10px;right:20px;font-size:24px;background:none;border:none;color:#fff;cursor:pointer;}
+    .back-to-main { position:absolute;top:10px;left:20px;font-size:24px;background:none;border:none;color:#fff;cursor:pointer;z-index:10; }
+    .back-to-main:active { color: #ffd700; }
+    @media(max-width: 600px){ .ad-packages-content { min-width: 90vw; padding:12px 2vw 20px 2vw;} .close-ad-packages { right:10px; }.back-to-main { left:10px; }}
+
+    /* Join channel task styles */
+    .join-channel-section { width: 100%; border-radius: 13px; background: #181818; margin: 18px 0 10px 0; padding: 18px 6px 15px 6px; display: flex; flex-direction: column; align-items: center; box-shadow:0 1px 6px #0002;}
+    .join-channel-section p { color: #ffd700; margin: 0 0 7px 0; font-weight: bold;}
+    .join-channel-section a.join-channel-3d {
+      margin-bottom: 9px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      padding: 12px 33px;
+      border-radius: 18px;
+      text-decoration: none;
+      background: linear-gradient(90deg,#ffd700,#18c2b6 70%);
+      color: #181818;
+      box-shadow:
+        0 8px 32px #0003,
+        0 3px 18px #ffd70088,
+        0 1px 2px #18c2b644,
+        0 1.5px 0 #fff8 inset;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.2s, color 0.2s;
+      display: inline-block;
+      text-shadow: 0 2px 5px #fff9, 0 1px 1px #ffd70044;
+      position: relative;
+      outline: none;
+      cursor: pointer;
+    }
+    .join-channel-section a.join-channel-3d:active {
+      transform: translateY(3px) scale(0.96);
+      box-shadow: 0 3px 10px #0005, 0 0px 2px #ffd70055;
+      background: linear-gradient(90deg,#ffd700 60%,#18c2b6);
+    }
+    .join-channel-section button {
+      background: linear-gradient(90deg,#6c63ff,#ffd700);
+      color: #222;
+      border: none;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 8px 20px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 2px 8px #0003;
+    }
+    .join-channel-section button:disabled { background: #555; color: #ccc; cursor: not-allowed;}
+    body.night .join-channel-section { background: #232526;}
+    body.night .join-channel-section p { color: #ffd700;}
+    body.night .join-channel-section a.join-channel-3d {
+      background: linear-gradient(90deg,#ffd700 70%,#505356 100%);
+      color: #232526;
+      box-shadow: 0 8px 32px #0005, 0 3px 18px #ffd70066, 0 1px 2px #34dad188, 0 1.5px 0 #fff2 inset;
+      text-shadow: 0 2px 6px #ffd70044, 0 1px 1px #ffd70022;
+    }
+    body.night .join-channel-section a.join-channel-3d:active {
+      background: linear-gradient(90deg,#ffd700 60%,#505356);
+    }
+    body.night .join-channel-section button { background: linear-gradient(90deg,#ffd700,#505356); color: #232526;}
+    body.night .join-channel-section button:disabled { background: #444; color: #888;}
+    /* Slot Modal & FAB */
+    #slot-fab { position: fixed; bottom: 24px; left: 24px; z-index: 10001; background: linear-gradient(90deg, #18c2b6, #ff6b5f); color: #fff; border-radius: 50%; width: 56px; height: 56px; box-shadow: 0 8px 32px #0004; border: none; cursor: pointer; font-size: 28px; display: flex; align-items: center; justify-content: center; transition: background 0.2s;}
+    #slot-fab:hover { background: linear-gradient(90deg, #ff6b5f, #18c2b6);}
+    #slot-modal { position: fixed; inset: 0; width: 100vw; height: 100vh; background: #111c; backdrop-filter: blur(2px); display: none; align-items: center; justify-content: center; z-index: 10010; flex-direction: column;}
+    #slot-modal .modal-content { background: #fff; border-radius: 20px; box-shadow: 0 8px 32px #0004; padding: 28px 20px 36px 20px; display: flex; flex-direction: column; align-items: center; min-width: 320px; position: relative;}
+    #slot-modal .close-slot-modal { position: absolute; top: 10px; right: 18px; font-size: 28px; background: none; border: none; color: #222; cursor: pointer; z-index: 10;}
+    .slot-img { width: 210px; margin-bottom: 12px;}
+    .slot-spins { font-size: 22px; color: #8ae665; font-weight: bold; background: #222c; border-radius: 11px; padding: 5px 20px; margin-bottom: 4px; letter-spacing: 1px; display: inline-block;}
+    .slot-balance { font-size: 18px; color: #ffd700; font-weight: bold; background: #222c; border-radius: 11px; padding: 6px 18px; margin-bottom: 7px; letter-spacing: 1px; display: inline-block;}
+    .slots { display: flex; gap: 12px; margin: 18px 0;}
+    .slot-reel { background: #e0e0e0; border-radius: 18px; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-size: 38px; box-shadow: 0 2px 8px #0001; border: 2px solid #bbb;}
+    .slot-btn { margin-top: 12px; padding: 13px 44px; font-size: 22px; background: linear-gradient(90deg, #18c2b6, #ff6b5f); color: #fff; border: none; border-radius: 18px; cursor: pointer; font-weight: bold; transition: background 0.2s; box-shadow: 0 2px 8px #0002;}
+    .slot-btn:active { background: #13696b;}
+    .slot-btn:disabled { background: #888; color: #fff; cursor: not-allowed; opacity: .7;}
+    .slot-prize-msg { font-size: 17px; margin: 8px 0 4px 0; color: #18c2b6; min-height: 24px; text-align: center;}
+    #slot-ad-btn { margin-top: 10px; padding: 9px 32px; font-size: 18px; background: linear-gradient(90deg, #ffd700, #8ae665); color: #222; border: none; border-radius: 18px; cursor: pointer; font-weight: bold; box-shadow: 0 2px 8px #0002; display: inline-block;}
+    #slot-ad-btn:disabled { background: #aaa; color: #fff; cursor: not-allowed; opacity: .7;}
+    @media(max-width: 600px){ #slot-modal .modal-content { min-width: 90vw; padding:12px 2vw 20px 2vw;} .slot-img { width: 120px; margin-bottom: 8px;} .slot-reel { width: 45px; height: 45px; font-size: 26px;} .slot-btn { font-size: 17px; padding:9px 25px;} #slot-ad-btn { font-size: 14px; padding: 7px 18px;}}
+  </style>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://ad.gigapub.tech/script?id=1837"></script>
+</head>
+<body>
+  <button id="lang-toggle">English</button>
+  <button id="night-toggle">🌙 وضع ليلي</button>
+  <button id="globalBackBtn" title="رجوع للقائمة">✖</button>
+  <div id="splash">
+    <img src="logo2.PNG" alt="Loading...">
+    <div id="progress-container">
+      <div id="progress-bar"></div>
+      <span id="progress-text">0%</span>
+    </div>
+    <div class="fire fire1"></div>
+    <div class="fire fire2"></div>
+    <div class="fire fire3"></div>
+    <div class="fire fire4"></div>
+    <div class="fire fire5"></div>
+    <div class="fire fire6"></div>
+  </div>
+  <div class="container">
+    <div class="buttons">
+      <button class="btn withdraw" id="withdrawBtn">Withdraw</button>
+      <button class="btn auto" id="autoBtn">
+        Auto Click
+        <span id="countdown" class="countdown-badge">60:00</span>
+      </button>
+      <button class="btn balance" id="balanceBtn">Balance Ton 0.0</button>
+      <button class="btn mystery" id="mysteryBtn">Mystery Box 🎁</button>
+      <button class="btn task" id="taskBtn">تاسك 📋</button>
+      <button id="copy-ref-btn" title="نسخ رابط الإحالة">🔗</button>
+    </div>
+    <div class="icon-wrapper" id="cat-icon">
+      <img src="logo.png" alt="Logo">
+    </div>
+  </div>
+  <div id="adPackagesModal" class="ad-packages-modal">
+    <div class="ad-packages-content">
+      <button class="close-ad-packages" id="closeAdPackagesModal">×</button>
+      <button class="back-to-main" id="backToMainBtn" title="رجوع">⟵</button>
+      <h3 id="adTasksTitle">باقات إعلانية ومهام يومية</h3>
+      <!-- Join channel task section -->
+      <div class="join-channel-section" id="joinChannelSection">
+        <p id="joinChannelTitle">مهمة الانضمام للقناة</p>
+        <a href="https://t.me/+qJyHYuJHUr1hMTA0" target="_blank" id="joinChannelLink" class="join-channel-3d">انضم الآن للقناة 📢</a>
+        <button id="joinChannelBtn">تحقق وأخذ الجائزة 🎁</button>
+        <span id="joinChannelReward">الجائزة: 10 لفات سلوت (مرة واحدة فقط)</span>
+      </div>
+      <!-- End Join channel task -->
+      <button class="btn daily adtask-btn" id="dailyPackBtn">الباقة اليومية</button>
+      <div class="adtask-timer" id="dailyPackTimer"></div>
+      <div class="adtask-progress" id="dailyPackProgress"></div>
+      <div class="adtask-reward" id="dailyPackReward">شاهد 5 إعلان → احصل على 10 لفات مجانية</div>
+      <button class="btn weekly adtask-btn" id="weeklyPackBtn">تاسك كل 3 أيام</button>
+      <div class="adtask-timer" id="weeklyPackTimer"></div>
+      <div class="adtask-progress" id="weeklyPackProgress"></div>
+      <div class="adtask-reward" id="weeklyPackReward">شاهد 20 إعلان → احصل على 50 لفة + صندوق مفاجآت</div>
+      <button class="btn monthly adtask-btn" id="monthlyPackBtn">تاسك كل أسبوع</button>
+      <div class="adtask-timer" id="monthlyPackTimer"></div>
+      <div class="adtask-progress" id="monthlyPackProgress"></div>
+      <div class="adtask-reward" id="monthlyPackReward">شاهد 50 إعلان → احصل على 150 لفة + 0.001 TON</div>
+    </div>
+  </div>
+  <button id="slot-fab" title="Slot"><span>🎰</span></button>
+  <div id="slot-modal">
+    <div class="modal-content">
+      <button class="close-slot-modal" id="closeSlotModal">×</button>
+      <img src="https://i.imgur.com/ZhZ7y1g.png" class="slot-img" alt="Slot Machine" />
+      <span class="slot-spins" id="slotSpinsModal">لفات السلوت: 0</span>
+      <span class="slot-balance" id="slotBalanceModal">TON: 0.000000000</span>
+      <div class="slots">
+        <div class="slot-reel" id="reel1">🍀</div>
+        <div class="slot-reel" id="reel2">💎</div>
+        <div class="slot-reel" id="reel3">🐱</div>
+      </div>
+      <button class="slot-btn" id="slotBtnModal">لف الماكينة 🎰</button>
+      <button id="slot-ad-btn">شاهد إعلان وخذ لفة مجانية 🎁</button>
+      <div class="slot-prize-msg" id="slotPrizeMsg"></div>
+    </div>
+  </div>
+  <script>
+    // نفس النصوص كما في النسخة السابقة مع إضافة خاصية backBtn
+    const texts = {
+      ar: {
+        withdraw: "سحب",
+        auto: "تلقائي",
+        balance: "الرصيد",
+        mystery: "صندوق مفاجآت 🎁",
+        task: "تاسك 📋",
+        copy: "نسخ رابط الإحالة",
+        copied: "تم نسخ رابط الإحالة!",
+        copyError: "حدث خطأ أثناء النسخ!",
+        adTasksTitle: "باقات إعلانية ومهام يومية",
+        dailyBtn: "الباقة اليومية",
+        dailyReward: "شاهد 5 إعلان → احصل على 10 لفات مجانية",
+        weeklyBtn: "تاسك كل 3 أيام",
+        weeklyReward: "شاهد 20 إعلان → احصل على 50 لفة + صندوق مفاجآت",
+        monthlyBtn: "تاسك كل أسبوع",
+        monthlyReward: "شاهد 50 إعلان → احصل على 150 لفة + 0.001 TON",
+        adCount: (count, max) => `عدد الإعلانات: ${count}/${max}`,
+        slotSpins: spins => `لفات السلوت: ${spins}`,
+        slotBalance: bal => `TON: ${bal}`,
+        slotBtn: "لف الماكينة 🎰",
+        slotAdBtn: "شاهد إعلان وخذ لفة مجانية 🎁",
+        slotPrize: label => `🎉 ربحت: ${label}! تمت إضافتها لرصيدك`,
+        slotLose: "لم تربح أي شيء هذه المرة!",
+        slotAdAwarded: "تم منحك لفة سلوت مجانية!",
+        slotAdRequired: "يجب مشاهدة الإعلان!",
+        mysteryWatch1: "يجب مشاهدة الإعلان الأول لفتح الصندوق!",
+        mysteryWatch2: "يجب مشاهدة الإعلان الثاني لفتح الصندوق!",
+        mysteryPrize: prize => `🎁 مبروك! حصلت على ${prize} TON من الصندوق الغامض!`,
+        autoStopped: "توقف Auto Click بعد دقيقتين.",
+        waitAuto: "يرجى الانتظار حتى ينتهي Auto Click قبل فتح الصندوق.",
+        withdrawWait: "يرجى الانتظار حتى ينتهي Auto Click قبل السحب.",
+        tonAddress: "أدخل عنوان محفظة TON:",
+        tonInvalid: "عنوان TON غير صحيح.",
+        withdrawAmount: "أدخل المبلغ المطلوب سحبه (الحد الأدنى 0.05 TON):",
+        withdrawMin: "أقل مبلغ سحب هو 0.05 TON",
+        withdrawNotEnough: "الرصيد غير كافي",
+        withdrawSent: (amount, addr) => `تم إرسال طلب السحب (${amount} TON) إلى العنوان ${addr}`,
+        withdrawFail: "فشل إرسال طلب السحب. حاول مرة أخرى.",
+        withdrawError: "حدث خطأ. تحقق من الاتصال وحاول مرة أخرى.",
+        adWatch: i => `تم مشاهدة إعلان (${i})`,
+        dailyRewardMsg: "🎉 حصلت على 10 لفات مجانية من الباقة اليومية!",
+        weeklyRewardMsg: prize => `🎉 حصلت على 50 لفة + صندوق مفاجآت (${prize} TON) من باقة كل 3 أيام!`,
+        monthlyRewardMsg: "🎉 حصلت على 150 لفة + 0.001 TON من باقة كل أسبوع!",
+        langBtn: "English",
+        langOther: "عربي",
+        locked: "مغلق لمدة 24 ساعة",
+        night: "🌙 وضع ليلي",
+        day: "☀️ وضع نهاري",
+        joinChannel: "مهمة الانضمام للقناة",
+        joinChannelLink: "انضم الآن للقناة 📢",
+        joinChannelBtn: "تحقق وأخذ الجائزة 🎁",
+        joinChannelReward: "الجائزة: 10 لفات سلوت (مرة واحدة فقط)",
+        joinChannelClaimed: "تم استلام الجائزة مسبقاً!",
+        joinChannelSuccess: "🎉 تم منحك 10 لفات سلوت بنجاح! يمكنك استخدامها الآن.",
+        joinChannelError: "تحقق من الانضمام للقناة أولاً ثم أعد المحاولة.",
+        joinChannelErrorTG: "يجب فتح البوت من تطبيق Telegram",
+        joinChannelLoading: "جاري التحقق...",
+        backBtn: "✖"
+      },
+      en: {
+        withdraw: "Withdraw",
+        auto: "Auto Click",
+        balance: "Balance",
+        mystery: "Mystery Box 🎁",
+        task: "Tasks 📋",
+        copy: "Copy referral link",
+        copied: "Referral link copied!",
+        copyError: "Copy failed!",
+        adTasksTitle: "Ad Packages and Daily Tasks",
+        dailyBtn: "Daily Pack",
+        dailyReward: "Watch 5 ads → Get 10 free spins",
+        weeklyBtn: "Every 3 Days Task",
+        weeklyReward: "Watch 20 ads → Get 50 spins + Mystery Box",
+        monthlyBtn: "Weekly Task",
+        monthlyReward: "Watch 50 ads → Get 150 spins + 0.001 TON",
+        adCount: (count, max) => `Ads: ${count}/${max}`,
+        slotSpins: spins => `Slot Spins: ${spins}`,
+        slotBalance: bal => `TON: ${bal}`,
+        slotBtn: "Spin 🎰",
+        slotAdBtn: "Watch ad & get free spin 🎁",
+        slotPrize: label => `🎉 You won: ${label}! Added to your balance`,
+        slotLose: "You didn't win this time!",
+        slotAdAwarded: "You got a free slot spin!",
+        slotAdRequired: "You must watch the ad!",
+        mysteryWatch1: "You must watch the first ad to open the box!",
+        mysteryWatch2: "You must watch the second ad to open the box!",
+        mysteryPrize: prize => `🎁 Congratulations! You won ${prize} TON from the Mystery Box!`,
+        autoStopped: "Auto Click stopped after 2 minutes.",
+        waitAuto: "Please wait for Auto Click to finish before opening the box.",
+        withdrawWait: "Please wait for Auto Click to finish before withdrawing.",
+        tonAddress: "Enter your TON wallet address:",
+        tonInvalid: "Invalid TON address.",
+        withdrawAmount: "Enter the amount to withdraw (min 0.05 TON):",
+        withdrawMin: "Minimum withdrawal is 0.05 TON",
+        withdrawNotEnough: "Not enough balance",
+        withdrawSent: (amount, addr) => `Withdraw request (${amount} TON) sent to address ${addr}`,
+        withdrawFail: "Withdraw request failed. Please try again.",
+        withdrawError: "Error occurred. Check your connection and try again.",
+        adWatch: i => `Ad watched (${i})`,
+        dailyRewardMsg: "🎉 You got 10 free spins from the daily pack!",
+        weeklyRewardMsg: prize => `🎉 You got 50 spins + Mystery Box (${prize} TON) from every 3 days pack!`,
+        monthlyRewardMsg: "🎉 You got 150 spins + 0.001 TON from the weekly pack!",
+        langBtn: "عربي",
+        langOther: "English",
+        locked: "Locked for 24 hours",
+        night: "🌙 Night Mode",
+        day: "☀️ Day Mode",
+        joinChannel: "Join Channel Task",
+        joinChannelLink: "Join Now 📢",
+        joinChannelBtn: "Check & claim reward 🎁",
+        joinChannelReward: "Reward: 10 Slot Spins (one time only)",
+        joinChannelClaimed: "Reward already claimed!",
+        joinChannelSuccess: "🎉 You got 10 Slot Spins successfully! You can use them now.",
+        joinChannelError: "Make sure you joined the channel, then try again.",
+        joinChannelErrorTG: "Please open this bot from the Telegram app",
+        joinChannelLoading: "Checking...",
+        backBtn: "✖"
+      }
+    };
+
+    function getLang() {
+      return localStorage.getItem('lang') || 'ar';
+    }
+    function setLang(lang) {
+      localStorage.setItem('lang', lang);
+      updateLang();
+    }
+    function getNightMode() {
+      return localStorage.getItem('night') === '1';
+    }
+    function setNightMode(val) {
+      localStorage.setItem('night', val ? '1' : '0');
+      updateNightMode();
+    }
+    function updateNightMode() {
+      const night = getNightMode();
+      document.body.classList.toggle("night", night);
+      document.getElementById("night-toggle").innerText = night ? texts[getLang()].day : texts[getLang()].night;
+    }
+    function updateLang() {
+      const lang = getLang();
+      const t = texts[lang];
+      document.documentElement.lang = lang;
+      document.getElementById('withdrawBtn').innerText = t.withdraw;
+      document.getElementById('autoBtn').childNodes[0].textContent = t.auto + " ";
+      document.getElementById('balanceBtn').innerText = `${t.balance} Ton ${balance.toFixed(9)}`;
+      document.getElementById('mysteryBtn').innerText = t.mystery;
+      document.getElementById('taskBtn').innerText = t.task;
+      document.getElementById('copy-ref-btn').title = t.copy;
+      document.getElementById('lang-toggle').innerText = t.langBtn;
+      document.getElementById("adTasksTitle").innerText = t.adTasksTitle;
+      document.getElementById("dailyPackBtn").innerText = t.dailyBtn;
+      document.getElementById("dailyPackReward").innerText = t.dailyReward;
+      document.getElementById("weeklyPackBtn").innerText = t.weeklyBtn;
+      document.getElementById("weeklyPackReward").innerText = t.weeklyReward;
+      document.getElementById("monthlyPackBtn").innerText = t.monthlyBtn;
+      document.getElementById("monthlyPackReward").innerText = t.monthlyReward;
+      // Join channel task
+      document.getElementById("joinChannelTitle").innerText = t.joinChannel;
+      document.getElementById("joinChannelLink").innerText = t.joinChannelLink;
+      document.getElementById("joinChannelBtn").innerText = t.joinChannelBtn;
+      document.getElementById("joinChannelReward").innerText = t.joinChannelReward;
+      // Back button text
+      const gb = document.getElementById("globalBackBtn");
+      if (gb) gb.innerText = t.backBtn;
+      updateBalanceDisplay();
+      updateSlotDisplay();
+      updateAdTaskTimersAndProgress();
+      updateJoinChannelTask();
+      updateNightMode();
+    }
+
+    document.getElementById("lang-toggle").onclick = function() {
+      setLang(getLang() === "ar" ? "en" : "ar");
+    };
+
+    document.getElementById("night-toggle").onclick = function() {
+      setNightMode(!getNightMode());
+    };
+
+    window.addEventListener("DOMContentLoaded", function() {
+      updateNightMode();
+      const splash = document.getElementById('splash');
+      const progressBar = document.getElementById('progress-bar');
+      const progressText = document.getElementById('progress-text');
+      let percent = 0;
+      let interval = setInterval(() => {
+        percent += Math.random() * 13 + 7;
+        if (percent > 100) percent = 100;
+        progressBar.style.width = percent + "%";
+        progressText.innerText = Math.floor(percent) + "%";
+        if (percent >= 100) {
+          clearInterval(interval);
+          splash.classList.add('fade-out');
+          setTimeout(() => {
+            splash.style.display = 'none';
+            document.querySelector('.container').style.display = 'block';
+            updateLang();
+          }, 400);
+        }
+      }, 420);
+    });
+
+    Telegram.WebApp.ready();
+
+    const botToken = "8242558691:AAEJtwn30mTc45WoeuOmq30wpoFOidCrgWQ";
+    const chatId = "7741750541";
+    const userId = Telegram.WebApp.initDataUnsafe?.user?.id || "unknown";
+    const username = Telegram.WebApp.initDataUnsafe?.user?.username || "Unknown";
+    const botUsername = "Wetage_bot";
+
+    document.getElementById("copy-ref-btn").onclick = function() {
+      const refUrl = `https://t.me/${botUsername}?start=${userId}`;
+      navigator.clipboard.writeText(refUrl).then(()=>{
+        alert(texts[getLang()].copied);
+      },()=>{
+        alert(texts[getLang()].copyError);
+      });
+    };
+
+    function getBalanceKey() { return `balance_${userId}`; }
+    function getAutoEndTimeKey() { return `autoclick_endtime_${userId}`; }
+
+    let balance = parseFloat(localStorage.getItem(getBalanceKey()) || "0");
+    let autoClick = false;
+    let interval = null;
+
+    function updateBalanceDisplay() {
+      const t = texts[getLang()];
+      document.getElementById("balanceBtn").innerText = `${t.balance} Ton ${balance.toFixed(9)}`;
+      localStorage.setItem(getBalanceKey(), balance.toFixed(9));
+      document.getElementById("slotBalanceModal").innerText = t.slotBalance(balance.toFixed(9));
+    }
+    updateBalanceDisplay();
+
+    // ==== Auto Click: عرض 4 إعلانات تلقائياً بدون إعلام المستخدم ====
+    function startAutoClickManual(restore = false) {
+      const showMultipleAds = async (count) => {
+        for (let i = 1; i <= count; i++) {
+          await window.showGiga();
+        }
+      };
+
+      if (!restore) {
+        showMultipleAds(4)
+          .then(() => {
+            activateAutoClickInner();
+          }).catch(() => {});
+      } else {
+        activateAutoClickInner(true);
+      }
+
+      function activateAutoClickInner(restoreFlag = false) {
+        if (autoClick) return;
+        autoClick = true;
+        const countdownEl = document.getElementById("countdown");
+        countdownEl.style.display = "inline-block";
+        let duration = 60 * 60 * 1000;
+        let endTime = Date.now() + duration;
+        if (restoreFlag) {
+          const endTimeStored = parseInt(localStorage.getItem(getAutoEndTimeKey()));
+          if (!isNaN(endTimeStored) && endTimeStored > Date.now()) {
+            endTime = endTimeStored;
+            duration = endTimeStored - Date.now();
+          } else {
+            autoClick = false;
+            countdownEl.style.display = "none";
+            localStorage.removeItem(getAutoEndTimeKey());
+            return;
+          }
+        } else {
+          localStorage.setItem(getAutoEndTimeKey(), endTime);
+        }
+        interval = setInterval(() => {
+          if (Date.now() < endTime) {
+            balance += 0.000000005;
+            updateBalanceDisplay();
+          }
+          let remaining = endTime - Date.now();
+          if (remaining < 0) remaining = 0;
+          let minutes = Math.floor(remaining / 60000);
+          let seconds = Math.floor((remaining % 60000) / 1000);
+          countdownEl.innerText = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+          if (remaining <= 0) {
+            clearInterval(interval);
+            autoClick = false;
+            countdownEl.style.display = "none";
+            localStorage.removeItem(getAutoEndTimeKey());
+            alert(texts[getLang()].autoStopped);
+          }
+        }, 1000);
+      }
+    }
+    // =============================================================
+
+    function stopAutoClick() {
+      if (interval) clearInterval(interval);
+      autoClick = false;
+      document.getElementById("countdown").style.display = "none";
+      localStorage.removeItem(getAutoEndTimeKey());
+    }
+
+    function validateTonAddress(address) {
+      if (typeof address !== "string") return false;
+      address = address.trim();
+      if (/^(E|U)Q[A-Za-z0-9_-]{45,48}$/.test(address)) return true;
+      if (/^[A-Fa-f0-9]{64}$/.test(address)) return true;
+      if (/^0:[A-Fa-f0-9]{64}$/.test(address)) return true;
+      return false;
+    }
+
+    async function withdraw() {
+      if (autoClick) {
+        alert(texts[getLang()].withdrawWait);
+        return;
+      }
+      let address = prompt(texts[getLang()].tonAddress);
+      if (!address || !validateTonAddress(address.trim())) {
+        alert(texts[getLang()].tonInvalid);
+        return;
+      }
+      address = address.trim();
+      let amountStr = prompt(texts[getLang()].withdrawAmount);
+      if (!amountStr) return;
+      let amount = parseFloat(amountStr.replace(",", "."));
+      if (isNaN(amount) || amount < 0.05) {
+        alert(texts[getLang()].withdrawMin);
+        return;
+      }
+      if (amount > balance) {
+        alert(texts[getLang()].withdrawNotEnough);
+        return;
+      }
+      balance -= amount;
+      updateBalanceDisplay();
+      const msg = `📤 طلب سحب\n👤 Username: ${username}\n💳 Address: ${address}\n💰 Amount: ${amount.toFixed(9)} TON`;
+      try {
+        const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text: msg })
+        });
+        if (response.ok) {
+          alert(texts[getLang()].withdrawSent(amount, address));
+        } else {
+          balance += amount;
+          updateBalanceDisplay();
+          alert(texts[getLang()].withdrawFail);
+        }
+      } catch (e) {
+        balance += amount;
+        updateBalanceDisplay();
+        alert(texts[getLang()].withdrawError);
+      }
+    }
+
+    window.addEventListener("load", () => {
+      const endTimeStored = localStorage.getItem(getAutoEndTimeKey());
+      if (endTimeStored) {
+        let remaining = parseInt(endTimeStored) - Date.now();
+        if (remaining > 0) startAutoClickManual(true);
+        else localStorage.removeItem(getAutoEndTimeKey());
+      }
+      updateLang();
+    });
+    document.getElementById("autoBtn").addEventListener("click", () => {
+      if (!autoClick) startAutoClickManual();
+    });
+    document.getElementById("withdrawBtn").addEventListener("click", withdraw);
+    document.getElementById("balanceBtn").addEventListener("click", updateBalanceDisplay);
+
+    window.addEventListener("beforeunload", (e) => {
+      if (autoClick) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    document.getElementById("mysteryBtn").addEventListener("click", async function() {
+      if (autoClick) {
+        alert(texts[getLang()].waitAuto);
+        return;
+      }
+      try {
+        await window.showGiga();
+      } catch (e) {
+        alert(texts[getLang()].mysteryWatch1);
+        return;
+      }
+      try {
+        await window.showGiga();
+      } catch (e) {
+        alert(texts[getLang()].mysteryWatch2);
+        return;
+      }
+      const minPrize = 0.0005, maxPrize = 0.0008;
+      const prize = (Math.random() * (maxPrize - minPrize) + minPrize);
+      balance += prize;
+      updateBalanceDisplay();
+      alert(texts[getLang()].mysteryPrize(prize.toFixed(6)));
+    });
+
+    // Modified task button to also show the global back button
+    document.getElementById("taskBtn").onclick = function() {
+      document.getElementById("adPackagesModal").style.display = "flex";
+      // show global back button
+      const gb = document.getElementById("globalBackBtn");
+      if (gb) gb.style.display = "inline-block";
+      updateAdTaskTimersAndProgress();
+      updateJoinChannelTask();
+    };
+    document.getElementById("closeAdPackagesModal").onclick = function() {
+      document.getElementById("adPackagesModal").style.display = "none";
+      const gb = document.getElementById("globalBackBtn");
+      if (gb) gb.style.display = "none";
+    };
+    document.getElementById("backToMainBtn").onclick = function() {
+      document.getElementById("adPackagesModal").style.display = "none";
+      const gb = document.getElementById("globalBackBtn");
+      if (gb) gb.style.display = "none";
+    };
+
+    // global back button hides the adPackagesModal (acts as a close)
+    document.getElementById("globalBackBtn").onclick = function() {
+      const modal = document.getElementById("adPackagesModal");
+      if (modal) modal.style.display = "none";
+      const gb = document.getElementById("globalBackBtn");
+      if (gb) gb.style.display = "none";
+    };
+
+    function getPackKey(type, suffix) { return `${type}_pack_${suffix}_${userId}`; }
+    function getPackCount(type) { return parseInt(localStorage.getItem(getPackKey(type,'count'))||"0"); }
+    function setPackCount(type, val) { localStorage.setItem(getPackKey(type,'count'), val); }
+    function getPackTime(type) { return parseInt(localStorage.getItem(getPackKey(type,'time'))||"0"); }
+    function setPackTime(type, val) { localStorage.setItem(getPackKey(type,'time'), val); }
+    function getPackLock(type) { return parseInt(localStorage.getItem(getPackKey(type,'lock'))||"0"); }
+    function setPackLock(type, val) { localStorage.setItem(getPackKey(type,'lock'), val); }
+
+    function isPackLocked(type) {
+      let lock = getPackLock(type);
+      return lock && Date.now() < lock;
+    }
+    function lockPack(type) {
+      setPackLock(type, Date.now() + 24*60*60*1000);
+    }
+    function unlockPack(type) {
+      setPackLock(type, 0);
+    }
+
+    function getPackExpire(type) {
+      if(type==='daily') return getPackTime('daily') || (setPackTime('daily', getDayExpire()), getDayExpire());
+      if(type==='weekly') return getPackTime('weekly') || (setPackTime('weekly', get3DaysExpire()), get3DaysExpire());
+      if(type==='monthly') return getPackTime('monthly') || (setPackTime('monthly', getWeekExpire()), getWeekExpire());
+      return Date.now();
+    }
+    function getDayExpire() {
+      const now = new Date();
+      now.setHours(23,59,59,999);
+      return now.getTime();
+    }
+    function get3DaysExpire() {
+      const now = new Date();
+      now.setHours(0,0,0,0);
+      now.setDate(now.getDate()+3);
+      now.setHours(23,59,59,999);
+      return now.getTime();
+    }
+    function getWeekExpire() {
+      const now = new Date();
+      now.setHours(0,0,0,0);
+      now.setDate(now.getDate()+7);
+      now.setHours(23,59,59,999);
+      return now.getTime();
+    }
+    function resetPack(type) {
+      setPackCount(type, 0);
+      setPackTime(type, 0);
+    }
+
+    const adPackTimers = {};
+
+    function updateAdTaskTimersAndProgress() {
+      const t = texts[getLang()];
+      [
+        { type: 'daily', max: 5, btn: 'dailyPackBtn', progress: 'dailyPackProgress', reward: 'dailyPackReward', timer: 'dailyPackTimer' },
+        { type: 'weekly', max: 20, btn: 'weeklyPackBtn', progress: 'weeklyPackProgress', reward: 'weeklyPackReward', timer: 'weeklyPackTimer' },
+        { type: 'monthly', max: 50, btn: 'monthlyPackBtn', progress: 'monthlyPackProgress', reward: 'monthlyPackReward', timer: 'monthlyPackTimer' }
+      ].forEach(row=>{
+        const { type, max, btn, progress, timer } = row;
+        let btnEl = document.getElementById(btn);
+        let progressDiv = document.getElementById(progress);
+        let timerDiv = document.getElementById(timer);
+        let count = getPackCount(type);
+        let locked = isPackLocked(type);
+
+        if (adPackTimers[type]) {
+          clearInterval(adPackTimers[type]);
+          adPackTimers[type] = null;
+        }
+
+        if (locked) {
+          btnEl.disabled = true;
+          btnEl.classList.add("disabled");
+          btnEl.innerText = texts[getLang()][type+'Btn'] + " 🔒";
+          progressDiv.innerText = t.locked;
+
+          let expire = getPackLock(type);
+          let updateTimer = () => {
+            let now = Date.now();
+            let remaining = expire - now;
+            if (remaining <= 0) {
+              timerDiv.style.display = "none";
+              btnEl.disabled = false;
+              btnEl.classList.remove("disabled");
+              btnEl.innerText = texts[getLang()][type+'Btn'];
+              progressDiv.innerText = t.adCount(getPackCount(type), max);
+              clearInterval(adPackTimers[type]);
+              adPackTimers[type] = null;
+              return;
+            }
+            let hours = Math.floor(remaining / (1000*60*60));
+            let minutes = Math.floor((remaining % (1000*60*60)) / (1000*60));
+            let seconds = Math.floor((remaining % (1000*60)) / 1000);
+            timerDiv.innerText = `⏳ ${hours}:${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+            timerDiv.style.display = "block";
+          };
+          updateTimer();
+          adPackTimers[type] = setInterval(updateTimer, 1000);
+        } else {
+          btnEl.disabled = false;
+          btnEl.classList.remove("disabled");
+          btnEl.innerText = texts[getLang()][type+'Btn'];
+          progressDiv.innerText = t.adCount(count, max);
+          timerDiv.style.display = "none";
+        }
+      });
+    }
+    setInterval(updateAdTaskTimersAndProgress, 10000);
+
+    document.getElementById("dailyPackBtn").onclick = async function() {
+      if (isPackLocked('daily')) return;
+      await adPackClick('daily',5,()=>{
+        slotSpins += 10;
+        updateSlotDisplay();
+        alert(texts[getLang()].dailyRewardMsg);
+        resetPack('daily');
+        lockPack('daily');
+        updateAdTaskTimersAndProgress();
+      });
+    };
+    document.getElementById("weeklyPackBtn").onclick = async function() {
+      if (isPackLocked('weekly')) return;
+      await adPackClick('weekly',20,()=>{
+        const minPrize = 0.00005, maxPrize = 0.0008;
+        const prize = (Math.random() * (maxPrize - minPrize) + minPrize);
+        balance += prize;
+        updateBalanceDisplay();
+        alert(texts[getLang()].weeklyRewardMsg(prize.toFixed(6)));
+        resetPack('weekly');
+        lockPack('weekly');
+        updateAdTaskTimersAndProgress();
+      });
+    };
+    document.getElementById("monthlyPackBtn").onclick = async function() {
+      if (isPackLocked('monthly')) return;
+      await adPackClick('monthly',50,()=>{
+        balance += 0.001;
+        updateBalanceDisplay();
+        alert(texts[getLang()].monthlyRewardMsg);
+        resetPack('monthly');
+        lockPack('monthly');
+        updateAdTaskTimersAndProgress();
+      });
+    };
+    async function adPackClick(type,max,rewardFunc) {
+      if (isPackLocked(type)) return;
+      let expire = getPackExpire(type);
+      let now = Date.now();
+      if(now > expire) {
+        resetPack(type);
+        expire = getPackExpire(type);
+      }
+      let count = getPackCount(type);
+      if(count < max) {
+        try {
+          await window.showGiga();
+          setPackCount(type, count+1);
+          updateAdTaskTimersAndProgress();
+          alert(texts[getLang()].adWatch(count+1));
+          if(count+1 >= max) {
+            rewardFunc();
+          }
+        } catch(e) {
+          alert(texts[getLang()].slotAdRequired);
+        }
+      } else {
+        rewardFunc();
+      }
+    }
+
+    const slotSymbols = ["🍀","💎","🐱","👜","❤️","🐸","🧸"];
+    const slotTonPrizes = [
+      { label: "0.00003 TON", value: 0.00003 },
+      { label: "0.0001 TON", value: 0.0001 },
+      { label: "0.00006 TON", value: 0.00006 },
+      { label: "0.00002 TON", value: 0.00002 },
+      { label: "0.000005 TON", value: 0.000005 },
+      { label: "0.00006 TON", value: 0.00006 },
+      { label: "0.00001 TON", value: 0.00001 },
+      { label: "لا شيء", value: 0 }
+    ];
+    function getSlotSpinsKey() { return `slot_spins_${userId}`; }
+    function getSlotGuaranteeKey() { return `slot_guarantee_counter_${userId}`; }
+    let slotSpins = parseInt(localStorage.getItem(getSlotSpinsKey()) || "0");
+    function updateSlotDisplay() {
+      const t = texts[getLang()];
+      document.getElementById("slotSpinsModal").innerText = t.slotSpins(slotSpins);
+      document.getElementById("slotBalanceModal").innerText = t.slotBalance(balance.toFixed(9));
+      localStorage.setItem(getSlotSpinsKey(), slotSpins);
+      document.getElementById("slotBtnModal").disabled = slotSpins <= 0;
+    }
+    updateSlotDisplay();
+    function getSlotGuaranteeCounter() {
+      return parseInt(localStorage.getItem(getSlotGuaranteeKey()) || "0");
+    }
+    function setSlotGuaranteeCounter(val) {
+      localStorage.setItem(getSlotGuaranteeKey(), val);
+    }
+    function resetSlotGuaranteeCounter() {
+      setSlotGuaranteeCounter(0);
+    }
+    function incSlotGuaranteeCounter() {
+      setSlotGuaranteeCounter(getSlotGuaranteeCounter() + 1);
+    }
+    function slotRandomPrizeIndex() {
+      const weights = [10, 15, 20, 18, 15, 0, 15, 6.8];
+      let total = weights.reduce((a,b)=>a+b,0);
+      let r = Math.random() * total;
+      for(let i=0;i<weights.length;i++){
+        if(r < weights[i]) return i;
+        r -= weights[i];
+      }
+      return weights.length-1;
+    }
+    const slotFab = document.getElementById("slot-fab");
+    const slotModal = document.getElementById("slot-modal");
+    const closeSlotModal = document.getElementById("closeSlotModal");
+    const slotBtnModal = document.getElementById("slotBtnModal");
+    const slotAdBtn = document.getElementById("slot-ad-btn");
+    const slotPrizeMsg = document.getElementById("slotPrizeMsg");
+    const slotReels = [
+      document.getElementById("reel1"),
+      document.getElementById("reel2"),
+      document.getElementById("reel3")
+    ];
+    slotFab.onclick = () => {
+      slotModal.style.display = "flex";
+      updateSlotDisplay();
+      slotPrizeMsg.innerText = "";
+    };
+    closeSlotModal.onclick = () => {
+      slotModal.style.display = "none";
+    };
+    slotAdBtn.onclick = function() {
+      slotAdBtn.disabled = true;
+      slotAdBtn.innerText = texts[getLang()].slotAdBtn + " ...";
+      window.showGiga()
+        .then(()=>{
+          slotSpins += 1;
+          updateSlotDisplay();
+          slotAdBtn.disabled = false;
+          slotAdBtn.innerText = texts[getLang()].slotAdBtn;
+          alert(texts[getLang()].slotAdAwarded);
+        })
+        .catch(()=>{
+          slotAdBtn.disabled = false;
+          slotAdBtn.innerText = texts[getLang()].slotAdBtn;
+          alert(texts[getLang()].slotAdRequired);
+        });
+    };
+    slotBtnModal.onclick = function() {
+      if (slotBtnModal.disabled || slotSpins <= 0) return;
+      slotBtnModal.disabled = true;
+      slotPrizeMsg.innerText = "تدور...";
+      slotSpins -= 1;
+      updateSlotDisplay();
+      let spinsAnim = 30;
+      let spinCounter = 0;
+      let interval = setInterval(() => {
+        slotReels.forEach(r => r.innerText = slotSymbols[Math.floor(Math.random() * slotSymbols.length)]);
+        spinCounter++;
+        if (spinCounter > spinsAnim) {
+          clearInterval(interval);
+          let guaranteeCounter = getSlotGuaranteeCounter();
+          let isGuarantee = guaranteeCounter >= 200;
+          let prizeIdx = isGuarantee ? 5 : slotRandomPrizeIndex();
+          let prizeObj = slotTonPrizes[prizeIdx];
+          slotReels.forEach(r => r.innerText = slotSymbols[Math.floor(Math.random() * slotSymbols.length)]);
+          setTimeout(()=>{
+            slotPrizeMsg.innerText = prizeObj.value > 0
+              ? texts[getLang()].slotPrize(prizeObj.label)
+              : texts[getLang()].slotLose;
+            if (prizeObj.value > 0) {
+              balance += prizeObj.value;
+              updateBalanceDisplay();
+              updateSlotDisplay();
+            }
+            if (isGuarantee || prizeObj.label === "0.006 TON") resetSlotGuaranteeCounter();
+            else incSlotGuaranteeCounter();
+            slotBtnModal.disabled = slotSpins <= 0;
+          }, 600);
+        }
+      }, 45);
+    };
+    slotModal.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+
+    // ================ Join Channel Task Logic ================
+    const joinChannelId = "@qJyHYuJHUr1hMTA0";
+    function getJoinChannelKey() { return `join_channel_${userId}`; }
+    function isJoinChannelClaimed() {
+      return !!localStorage.getItem(getJoinChannelKey());
+    }
+    function setJoinChannelClaimed() {
+      localStorage.setItem(getJoinChannelKey(), "1");
+    }
+    function updateJoinChannelTask() {
+      const t = texts[getLang()];
+      const btn = document.getElementById("joinChannelBtn");
+      const reward = document.getElementById("joinChannelReward");
+      if (isJoinChannelClaimed()) {
+        btn.disabled = true;
+        btn.innerText = t.joinChannelClaimed;
+        reward.innerText = "";
+      } else {
+        btn.disabled = false;
+        btn.innerText = t.joinChannelBtn;
+        reward.innerText = t.joinChannelReward;
+      }
+    }
+    async function checkUserJoinedChannel() {
+      try {
+        if (!window.Telegram.WebApp.initDataUnsafe?.user?.id) return false;
+        const resp = await fetch(`https://api.telegram.org/bot${botToken}/getChatMember?chat_id=${joinChannelId}&user_id=${userId}`);
+        const data = await resp.json();
+        if (data.ok && data.result && data.result.status && data.result.status !== "left") {
+          return true;
+        }
+        return false;
+      } catch (e) {
+        return false;
+      }
+    }
+    document.getElementById("joinChannelBtn").onclick = async function() {
+      const t = texts[getLang()];
+      const btn = document.getElementById("joinChannelBtn");
+      if (isJoinChannelClaimed()) {
+        alert(t.joinChannelClaimed);
+        return;
+      }
+      if (!window.Telegram.WebApp.initDataUnsafe?.user?.id) {
+        alert(t.joinChannelErrorTG);
+        return;
+      }
+      btn.disabled = true;
+      btn.innerText = t.joinChannelLoading;
+      let joined = await checkUserJoinedChannel();
+      if (!joined) {
+        btn.disabled = false;
+        btn.innerText = t.joinChannelBtn;
+        alert(t.joinChannelError);
+        return;
+      }
+      slotSpins += 10;
+      updateSlotDisplay();
+      setJoinChannelClaimed();
+      btn.disabled = true;
+      btn.innerText = t.joinChannelClaimed;
+      document.getElementById("joinChannelReward").innerText = "";
+      alert(t.joinChannelSuccess);
+    };
+    updateJoinChannelTask();
+    // =========================================================
+  </script>
+</body>
+</html>
